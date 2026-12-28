@@ -1,2 +1,3 @@
-# floriansbruck
-Einsatz Floriansbruck: Spiel für Handy und PC zum Herunterladen
+# Einsatz Floriansbruck
+
+Hier liegen nur die fertigen Dateien vom Spiel und die Webseite dazu.
