@@ -1,9 +1,10 @@
 {
- "version": "0.3.1",
+ "version": "0.3.2",
  "datum": "2026-12-28",
  "apk_mb": 519,
  "pc_mb": 371,
  "neu": [
+  "Alle Garagentore rollen jetzt innen nach oben und unter der Decke nach hinten. Vorher ragten sie oben durch das Dach.",
   "Vor der Feuerwache gibt es jetzt Bodenstreifen vor den Toren, die Schrift „FEUERWEHR“ und einen Gehsteig zur Schulgasse.",
   "Die Schulgasse hat einen Mittelstreifen. Auf zwei anderen Straßen sind die Lücken weg, und über die Kreuzungen laufen keine hellen Linien mehr.",
   "Fährt ein Auto nicht mehr, sagt es dir das Spiel gleich und auch, was du tun kannst.",
