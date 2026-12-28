@@ -1,20 +1,15 @@
 {
- "version": "0.3.0",
+ "version": "0.3.1",
  "datum": "2026-12-28",
  "apk_mb": 519,
  "pc_mb": 371,
  "neu": [
-  "Die ganze Stadt ist da: Altstadt, Fluss, drei Brücken, Hauptplatz, Stadtpark und über 200 Häuser.",
-  "In 13 Orte und in alle 18 Wohnungen der Stadt kannst du hineingehen, dazu in dein eigenes Haus.",
-  "Verkehr: Autos mit Ampeln, Vorrang und Blinker. Bei Blaulicht machen sie Platz, manche schneller, manche patschert.",
-  "Tag und Nacht, Sonne, Regen, Gewitter, Nebel, Sturm, Schnee und Glatteis. Das Wetter ändert auch, wie das Auto fährt.",
-  "Die Bewohner wohnen, arbeiten und fahren jetzt in der ganzen Stadt. Einsätze gibt es überall dort, wo sie sind.",
-  "Dein eigenes Auto: tanken, reparieren, Winterreifen und bei Kälte schlecht anspringen.",
-  "Eine Einführung am ersten Tag mit Übungsfeuer, Puppe und einer Runde mit dem Tanklöschfahrzeug. Du kannst sie überspringen und nachholen.",
-  "Dein Handy: Karte mit Wegweiser, Nachrichten von den Bewohnern, Kontakte, Bank, Kamera, Wetter und Hilfe.",
-  "Daheim: im Bett bis zum Morgen schlafen, am Spiegel die Figur ändern, Gewand aus dem Kleidungsgeschäft und Fotos an der Wand.",
-  "Ein Radio im Auto mit vier Sendern und Nachrichten aus Floriansbruck.",
-  "Beim Fahren halten die Hände das Lenkrad jetzt richtig.",
-  "Das Startbild sagt dir, wenn es eine neue Version gibt."
+  "Vor der Feuerwache gibt es jetzt Bodenstreifen vor den Toren, die Schrift „FEUERWEHR“ und einen Gehsteig zur Schulgasse.",
+  "Die Schulgasse hat einen Mittelstreifen. Auf zwei anderen Straßen sind die Lücken weg, und über die Kreuzungen laufen keine hellen Linien mehr.",
+  "Fährt ein Auto nicht mehr, sagt es dir das Spiel gleich und auch, was du tun kannst.",
+  "Schilder knicken um, wenn du dagegen fährst, und machen nur einen Kratzer.",
+  "In der Einführung erklärt Franz, was die Farben beim kleinen Auto neben dem Tempo bedeuten.",
+  "Ist dein eigenes Auto ganz kaputt, richtet der Pannendienst beim Heimbringen das Nötigste. So kommst du immer bis zur Werkstatt.",
+  "Am Handy liegen Rang, Anleitung, Radio und Pfeil nicht mehr übereinander, auch mit großer Schrift."
  ]
 }
