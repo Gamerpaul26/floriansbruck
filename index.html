@@ -1,11 +1,218 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-AT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Einsatz Floriansbruck</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101820;color:#f2f2ee;font:18px/1.5 system-ui,sans-serif;text-align:center}p{opacity:.8}</style>
+<meta name="description" content="Ein 3D-Spiel für Android und Windows. Du lebst in einer erfundenen österreichischen Stadt und fährst mit der Feuerwehr aus.">
+<link rel="icon" href="wappen.png">
+<link rel="preload" href="schrift-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Schild;font-weight:500;font-display:swap;src:url(schrift-500.woff2) format("woff2")}
+@font-face{font-family:Schild;font-weight:700;font-display:swap;src:url(schrift-700.woff2) format("woff2")}
+:root{--schnee:#e4ebef;--weiss:#f8fafb;--tinte:#13202c;--leise:#4c5f6e;--strich:#c3d0d8;--rot:#c1121f;--rot2:#9d0d18;--gelb:#f5c211;--fluss:#1f5f78}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--schnee);color:var(--tinte);font:500 18px/1.6 Schild,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,figure{margin:0}
+h2{font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em}
+h3{font-weight:700;font-size:22px;line-height:1.25}
+a{color:var(--fluss)}
+img{display:block;width:100%;height:auto}
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.zeile{max-width:62ch}
+:focus-visible{outline:3px solid var(--fluss);outline-offset:3px}
+
+/* Einfahrt: das Bild und die Ortstafel, die im Schnee steht */
+.einfahrt{position:relative;background:#05080c}
+.einfahrt img{height:min(74vh,760px);min-height:340px;object-fit:cover;object-position:50% 62%}
+.ankunft{display:grid;grid-template-columns:minmax(300px,520px) minmax(0,1fr);gap:0 clamp(28px,5vw,72px);align-items:start}
+.tafel{position:relative;z-index:1;margin-top:clamp(-150px,-13vw,-92px)}
+.tafel h1{position:relative;background:var(--gelb);border:7px solid #111;border-radius:10px;padding:clamp(14px,2.2vw,24px) 14px clamp(18px,2.6vw,30px);text-align:center;font-weight:700;line-height:1;letter-spacing:-.015em;color:#111;outline:3px solid var(--gelb)}
+.tafel h1 small{display:block;font-size:clamp(20px,2.4vw,27px);font-weight:500;letter-spacing:0;margin-bottom:6px}
+.tafel h1 span{font-size:clamp(42px,6.6vw,76px)}
+.steher{display:flex;justify-content:space-between;padding:0 15%;height:clamp(46px,7vw,92px)}
+.steher i{width:13px;background:linear-gradient(90deg,#7d8a93,#c9d2d8 45%,#6f7c85)}
+.schnee{height:15px;margin:-7px 6% 0;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0))}
+.holen{padding:clamp(26px,3.4vw,44px) 0 0}
+.holen>p{font-size:clamp(20px,2.1vw,24px);line-height:1.45;max-width:34ch}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.knopf{flex:1 1 230px;max-width:320px;padding:15px 20px 14px;border-radius:6px;text-decoration:none;color:#fff;background:var(--tinte);line-height:1.25}
+.knopf b{display:block;font-size:22px;font-weight:700}
+.knopf span{font-size:16px;opacity:.86}
+.knopf.handy{background:var(--rot)}
+.knopf:hover{background:#26394a}.knopf.handy:hover{background:var(--rot2)}
+.klein,.holen>.klein{font-size:16px;color:var(--leise)}
+
+section{padding:clamp(56px,8vw,104px) 0 0}
+/* Bilder */
+.bilder{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.6vw,34px) clamp(14px,2vw,26px);margin-top:28px}
+.bilder figure:nth-child(1){grid-column:1/9}
+.bilder figure:nth-child(2){grid-column:9/13;align-self:end}
+.bilder figure:nth-child(3){grid-column:1/6}
+.bilder figure:nth-child(4){grid-column:6/13}
+.bilder figure:nth-child(5){grid-column:1/8}
+.bilder figure:nth-child(6){grid-column:8/13;align-self:end}
+.bilder img{border-radius:3px;background:#cfd9df}
+.bilder figcaption{padding-top:8px;font-size:16.5px;line-height:1.4;color:var(--leise);max-width:48ch}
+/* Ein Tag */
+.tag{list-style:none;padding:0;margin-top:26px;max-width:860px}
+.tag li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 22px;padding:17px 0;border-top:1px solid var(--strich)}
+.tag li:last-child{border-bottom:1px solid var(--strich)}
+.tag time{font-weight:700;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tag .alarm time{color:var(--rot)}
+/* Installieren */
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:28px}
+.zwei ol{padding-left:1.35em;margin-top:12px}
+.zwei li{margin-bottom:10px;padding-left:4px}
+.zwei li::marker{font-weight:700;color:var(--fluss)}
+/* Neu */
+.neu{background:var(--weiss);margin-top:clamp(56px,8vw,104px);padding:clamp(44px,6vw,76px) 0}
+.neu .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(28px,5vw,72px)}
+.neu ul{padding-left:1.1em}.neu li{margin-bottom:8px}.neu li::marker{color:var(--rot)}
+/* Rechtliches */
+.recht{padding-bottom:clamp(56px,8vw,96px)}
+.recht .zwei{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.recht h3{margin:22px 0 4px}.recht h2{font-size:30px}.recht p,.recht li{font-size:17px}.recht ul{padding-left:1.1em}
+.recht dt{color:var(--leise);font-size:16px;margin-top:10px}.recht dd{margin:0;overflow-wrap:anywhere}
+.offen{border-left:4px solid var(--gelb);padding-left:12px}
+/* Ausfahrt: die durchgestrichene Tafel am Ortsende */
+footer{background:#cbd7de;padding:44px 0 0;overflow:hidden}
+.ende{width:min(290px,78vw)}
+.ende div:first-child{position:relative;background:var(--gelb);border:5px solid #111;border-radius:7px;text-align:center;font-weight:700;font-size:35px;line-height:1;padding:15px 8px 19px;color:#111;overflow:hidden}
+.ende div:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 5px),var(--rot) calc(50% - 5px) calc(50% + 5px),transparent calc(50% + 5px))}
+.ende .steher{height:44px}.ende .steher i{width:9px}
+@media(max-width:820px){.ankunft{grid-template-columns:1fr}.tafel{max-width:520px}.holen{padding-top:20px}.neu .w,.recht .zwei{grid-template-columns:1fr}}
+@media(max-width:640px){body{font-size:17px}.zwei{grid-template-columns:1fr}.bilder figure:nth-child(n){grid-column:1/13}.knopf{max-width:none}.tag li{grid-template-columns:66px minmax(0,1fr);gap:4px 14px}.tag time{font-size:21px}.tafel h1{border-width:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body><main><h1>Einsatz Floriansbruck</h1><p>Hier gibt es bald das Spiel zum Herunterladen.</p></main></body>
+<body>
+<header>
+  <div class="einfahrt"><img src="bilder/ausfahrt.webp" width="1920" height="939" alt="Ein Tanklöschfahrzeug mit Blaulicht in der Nacht auf der nassen Hauptstraße von Floriansbruck"></div>
+  <div class="w ankunft">
+    <div class="tafel">
+      <h1><small>Einsatz</small><span>Floriansbruck</span></h1>
+      <div class="steher" aria-hidden="true"><i></i><i></i></div>
+      <div class="schnee" aria-hidden="true"></div>
+    </div>
+    <div class="holen">
+      <p>Zieh nach Floriansbruck, geh zur Feuerwehr und lern die 50 Leute kennen, die hier wohnen.</p>
+      <div class="knoepfe">
+        <a class="knopf handy" href="https://github.com/Gamerpaul26/floriansbruck/releases/latest/download/Einsatz-Floriansbruck.apk"><b>Für Android laden</b><span id="g-handy">APK-Datei</span></a>
+        <a class="knopf" href="https://github.com/Gamerpaul26/floriansbruck/releases/latest/download/Einsatz-Floriansbruck-Installer.exe"><b>Für Windows laden</b><span id="g-pc">Installer</span></a>
+      </div>
+      <p class="klein" id="stand">Das Spiel ist gratis. Es gibt keine Werbung und nichts zu kaufen.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section><div class="w">
+  <h2>So schaut es dort aus</h2>
+  <div class="bilder">
+    <figure><img src="bilder/fluss.webp" width="1600" height="765" loading="lazy" alt="Die Hauptbrücke über den Fluss, dahinter die Feuerwache und ein verschneiter Berg"><figcaption>Die Hauptbrücke mit der Feuerwache. Dahinter steht der Florianikogel.</figcaption></figure>
+    <figure><img src="bilder/brand.webp" width="1200" height="964" loading="lazy" alt="Ein Feuerwehrmann mit Atemschutz und Strahlrohr vor einem brennenden Sofa"><figcaption>Zimmerbrand in der Schulgasse. Offene Türen machen das Feuer stärker.</figcaption></figure>
+    <figure><img src="bilder/altstadt.webp" width="1600" height="900" loading="lazy" alt="Eine gepflasterte Gasse mit bunten Häusern"><figcaption>Die Altstadtgasse am Nachmittag.</figcaption></figure>
+    <figure><img src="bilder/platz.webp" width="1600" height="810" loading="lazy" alt="Der Hauptplatz im Schnee mit Brunnen, Laternen und Bankerl"><figcaption>Der Hauptplatz, wenn es über Nacht geschneit hat.</figcaption></figure>
+    <figure><img src="bilder/auto.webp" width="1600" height="900" loading="lazy" alt="Blick aus dem Auto auf eine regnerische Straße"><figcaption>Dein erstes Auto. Bei Regen bremst es länger.</figcaption></figure>
+    <figure><img src="bilder/handy.webp" width="1200" height="714" loading="lazy" alt="Das Handy im Spiel mit Karte, Nachrichten, Kontakten, Bank, Kamera, Wetter und Hilfe"><figcaption>Am Handy schreiben dir die Leute aus der Stadt.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Ein Tag in Floriansbruck</h2>
+  <p class="zeile" style="margin-top:12px">Ein Spieltag dauert 40 Minuten. Was passiert, entscheiden die Bewohner jedes Mal selbst. So könnte er ablaufen:</p>
+  <ol class="tag">
+    <li><time>6:20</time><span>Es hat geschneit. Dein altes Auto braucht zwei Versuche, bis es anspringt.</span></li>
+    <li><time>7:05</time><span>Du ziehst am Spind die Uniform an. Mehmet erzählt schon wieder einen schlechten Witz.</span></li>
+    <li class="alarm"><time>8:40</time><span>Alarm. Jemand hat das Essen am Herd vergessen, und das Stiegenhaus ist voller Rauch.</span></li>
+    <li><time>11:30</time><span>In der Trafik wird schon darüber geredet. Aus der angebrannten Pfanne ist ein halber Hausbrand geworden.</span></li>
+    <li class="alarm"><time>15:10</time><span>Eine Katze sitzt am Baum und will nicht herunter. Du stellst die Leiter auf.</span></li>
+    <li><time>19:00</time><span>Dienstschluss. Auf dem Heimweg läuft im Radio die Bergwelle.</span></li>
+    <li><time>22:15</time><span>Im Wirtshaus brennt noch Licht. Wer dir vertraut, erzählt dir dort etwas.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <h2>So installierst du es</h2>
+  <div class="zwei">
+    <div><h3>Am Handy</h3><ol>
+      <li>Tipp auf „Für Android laden“.</li>
+      <li>Öffne die Datei Einsatz-Floriansbruck.apk in deinen Downloads.</li>
+      <li>Fragt das Handy nach unbekannten Quellen, erlaub es für deinen Browser.</li>
+      <li>Tipp auf „Installieren“. Warnt Play Protect, tipp auf „Trotzdem installieren“.</li>
+    </ol></div>
+    <div><h3>Am PC</h3><ol>
+      <li>Klick auf „Für Windows laden“. Fragt der Browser nach, wähl „Behalten“.</li>
+      <li>Öffne die Datei Einsatz-Floriansbruck-Installer.exe.</li>
+      <li>Zeigt Windows eine blaue Warnung, klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.</li>
+      <li>Klick dich durch und starte das Spiel.</li>
+    </ol></div>
+  </div>
+  <p class="zeile" style="margin-top:22px">Die Warnungen kommen, weil das Spiel in keinem Store ist. Ein Update installierst du einfach über die alte Version, dein Spielstand bleibt. Mit einem Konto spielst du am Handy und am PC mit demselben Stand. Es geht auch ohne Konto und ohne Internet.</p>
+</div></section>
+</main>
+
+<div class="neu" id="neu"><div class="w">
+  <div><h2 id="neu-titel">Was ist neu</h2><p class="klein" id="neu-datum"></p></div>
+  <ul id="neu-liste"><li>Die Neuerungen konnten gerade nicht geladen werden. Du findest sie bei den <a href="https://github.com/Gamerpaul26/floriansbruck/releases">Versionen auf GitHub</a>.</li></ul>
+</div></div>
+
+<section class="recht"><div class="w zwei">
+  <div id="impressum">
+    <h2>Impressum</h2>
+    <!-- Name, Wohnort und E-Mail stehen in der Datei impressum.txt -->
+    <p class="offen" id="i-offen" style="margin-top:12px">Wird gerade eingetragen.</p>
+    <dl>
+      <dt>Medieninhaber</dt><dd id="i-name">–</dd>
+      <dt>Wohnort</dt><dd id="i-ort">–</dd>
+      <dt>E-Mail</dt><dd id="i-mail">–</dd>
+    </dl>
+    <p style="margin-top:14px">Diese Seite informiert über das Spiel „Einsatz Floriansbruck“ und bietet es zum Herunterladen an. Es ist ein privates, kostenloses Hobbyprojekt.</p>
+  </div>
+  <div id="datenschutz">
+    <h2>Datenschutz</h2>
+    <p style="margin-top:12px">Diese Seite setzt keine Cookies, zeigt keine Werbung und zählt keine Besucher. Verantwortlich ist, wer im Impressum steht.</p>
+    <h3>Diese Webseite</h3>
+    <p>Sie liegt bei GitHub Pages, einem Dienst von GitHub, Inc. in den USA. Öffnest du sie oder lädst du das Spiel herunter, verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutz bei GitHub</a>). Grundlage ist das berechtigte Interesse, die Seite sicher anzubieten (Art. 6 Abs. 1 lit. f DSGVO). Schrift und Bilder liegen auf dieser Seite selbst.</p>
+    <h3>Das Spiel ohne Konto</h3>
+    <p>Alles bleibt auf deinem Gerät. Beim Start fragt das Spiel nur bei dieser Webseite nach, ob es eine neue Version gibt.</p>
+    <h3>Das Spiel mit Konto</h3>
+    <ul>
+      <li>Gespeichert werden Benutzername, E-Mail-Adresse, Spielstand und mit welcher Version du zuletzt gespielt hast.</li>
+      <li>Dafür nutzt das Spiel Google Firebase. Die Datenbank steht in Europa, für die Anmeldung kann Google Daten auch in den USA verarbeiten. Dein Passwort speichert Google nur verschlüsselt, niemand sonst kann es sehen.</li>
+      <li>Nie hochgeladen werden dein Geburtsjahr und deine Fotos aus dem Spiel.</li>
+      <li>Die Daten sind nur für die Anmeldung und deinen Spielstand da. Grundlage ist, dass du das Konto nutzen willst (Art. 6 Abs. 1 lit. b DSGVO).</li>
+      <li>Sie bleiben, solange es dein Konto gibt. Im Spiel kannst du es unter „Benutzer“ jederzeit samt Online-Spielstand löschen.</li>
+    </ul>
+    <h3>Deine Rechte</h3>
+    <p>Du kannst verlangen, deine Daten zu sehen, zu berichtigen, zu löschen, einzuschränken oder mitzunehmen, und der Verarbeitung widersprechen. Schreib dafür an die E-Mail-Adresse im Impressum. Beschweren kannst du dich bei der <a href="https://www.dsb.gv.at">österreichischen Datenschutzbehörde</a>.</p>
+    <p class="klein" style="margin-top:14px">Stand: 28.12.2026</p>
+  </div>
+</div></section>
+
+<footer><div class="w"><div class="ende" role="img" aria-label="Ortsende Floriansbruck"><div aria-hidden="true">Floriansbruck</div><div class="steher" aria-hidden="true"><i></i><i></i></div></div></div></footer>
+
+<script>
+// Version und Neuerungen holt sich die Seite selbst aus version.json. Die Datei schreibt der Bau vom Spiel.
+fetch("version.json", {cache: "no-cache"}).then(r => r.json()).then(v => {
+  if (!v.version) return;
+  const datum = new Date(v.datum + "T12:00:00").toLocaleDateString("de-AT", {day: "numeric", month: "long", year: "numeric"});
+  document.getElementById("g-handy").textContent = "Version " + v.version + ", " + v.apk_mb + " MB";
+  document.getElementById("g-pc").textContent = "Version " + v.version + ", " + v.pc_mb + " MB";
+  document.getElementById("neu-titel").textContent = "Neu in " + v.version;
+  document.getElementById("neu-datum").textContent = datum;
+  const liste = document.getElementById("neu-liste");
+  liste.replaceChildren(...v.neu.map(t => Object.assign(document.createElement("li"), {textContent: t})));
+}).catch(() => {});
+fetch("impressum.txt", {cache: "no-cache"}).then(r => r.text()).then(t => {
+  const wert = was => (t.match(new RegExp("^" + was + ":[ \\t]*(.*)$", "m")) || ["", ""])[1].trim();
+  for (const [id, was] of [["i-name", "Name"], ["i-ort", "Wohnort"], ["i-mail", "E-Mail"]])
+    if (wert(was)) document.getElementById(id).textContent = wert(was);
+  document.getElementById("i-offen").hidden = Boolean(wert("Name") && wert("Wohnort") && wert("E-Mail"));
+}).catch(() => {});
+</script>
+</body>
 </html>
