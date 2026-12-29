@@ -1,18 +1,21 @@
 {
- "version": "0.4.0",
- "datum": "2026-12-29",
- "apk_mb": 595,
- "pc_mb": 434,
+ "version": "0.5.0",
+ "datum": "2026-12-30",
+ "apk_mb": 603,
+ "pc_mb": 441,
  "neu": [
-  "Die ganze Karte ist da: Im Osten kommen das Dorf, zwei Bauernhöfe, die Autobahn und der Florianikogel dazu, im Süden der Hafen mit Schiff, drei Hallen und der Rennstrecke.",
-  "Viele neue Orte zum Hineingehen, zum Beispiel der Gasthof „Zur Post“, die Kirche, die Bergrettung, die Raststation, die Almhütte und die Villa Hohenfels. Damit sind auch alle 25 Wohnungen der Bewohner da.",
-  "Die Autobahn hat einen Tunnel und kein Ende: Fährst du im Süden hinaus, kommst du im Norden wieder herein. Kommst du mit Blaulicht, bilden die Autos eine Rettungsgasse.",
-  "Mit der Florianibahn fährst du gratis auf den Berg. Oben liegt immer Schnee, und das Wetter ist oft anders als in der Stadt. Zu Fuß führen Wanderwege hinauf.",
-  "Alle 50 Bewohner wohnen und arbeiten jetzt dort, wo sie hingehören. Sie fahren ins Dorf, gehen in die Kirche und auf die Alm.",
-  "Auf den Höfen und Weiden leben Kühe, Pferde, Schafe, Ziegen und Hühner. Am Bergsee und am Fluss schwimmen Enten.",
-  "Einsätze gibt es jetzt auf der ganzen Karte. Bei den Höfen und auf der Alm steht kein Hydrant, dort muss das Wasser im Tank reichen.",
-  "Tanken kannst du auch bei der Raststation, und die Kirchenglocke schlägt zur vollen Stunde.",
-  "Passwort oder Benutzername vergessen? Bei der Anmeldung reicht deine E-Mail-Adresse, dann bekommst du eine E-Mail.",
-  "Ausgebessert: Das Spiel rechnet die Wege der Leute rund hundertmal schneller aus. Das schont das Handy, und niemand geht mehr quer über die Wiese davon. Außerdem setzen sich die Leute richtig in Bänke."
+  "Die Feuerwehr ist komplett: Zum Tanklöschfahrzeug kommen Rüstfahrzeug, Drehleiter, Boot und Kommandoauto. Die Drehleiter stützt du ab und steuerst den Korb selbst, 30 Meter hoch.",
+  "Alle 20 Einsatzarten sind da. Neu sind zum Beispiel Türöffnung, steckender Aufzug, Wasser im Keller, Baum auf der Straße, Tier in Not, brennendes Auto, Unfall mit eingeklemmter Person, Scheunenbrand, Person im Fluss, Rauchfangbrand und die zwei großen: Lagerhalle und Wohnblock.",
+  "Bei großen Einsätzen kommen die Kollegen mit eigenen Fahrzeugen nach. Ab Rang 5 kannst du auch selbst „Hol Verstärkung!“ sagen.",
+  "Mit Spreizer, Schere und Seil arbeitest du mit Gefühl: Bleib im grünen Bereich, zu fest ist schlecht.",
+  "Ab Rang 4 gibt es die Wärmebildkamera (Taste B), ab Rang 9 leitest du mit dem Kommandoauto den ganzen Einsatz und teilst alle ein.",
+  "Die Feuerwache kannst du ausbauen: Fitnessraum, Küche, Übungshof mit Brandhaus und Parcours, bessere Ausrüstung und Schneeketten. Die Tafel dazu hängt im Gang.",
+  "Bei Eis ist die Bergstraße manchmal nicht gestreut. Dann geht es nur mit Schneeketten hinauf.",
+  "Beim ersten Start kommt gleich die Frage nach einem Konto, damit dein Spielstand nicht verloren geht. Mit „Später“ geht es auch ohne.",
+  "Neu am Handy unter „Hilfe“: das Taxi. Es kommt wirklich gefahren, und mit einem Knopf bist du gleich dort.",
+  "Beim Starten zeigt ein Balken in Prozent, wie weit das Spiel geladen ist. Das Laden geht auch viel schneller.",
+  "Das Garagentor öffnest du jetzt vom Auto aus (Taste C). In der Werkstatt gibt es einen Knopf mit Schild, und reicht das Geld nicht, wird dein Auto eben nur zum Teil repariert.",
+  "Kollegen löschen jetzt auch nach und packen am Ende ein, statt im Zimmer herumzustehen. Beim Lüften zeigt der Pfeil genau auf das richtige Fenster.",
+  "Kleinere Fehler aus 0.4 sind ausgebessert, auf Autos in der Garage liegt kein Schnee mehr, und die Leute halten das Spiel beim Wegesuchen nicht mehr kurz auf."
  ]
 }
