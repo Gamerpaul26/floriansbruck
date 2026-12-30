@@ -1,19 +1,18 @@
 {
- "version": "0.6.0",
+ "version": "0.6.1",
  "datum": "2026-12-30",
- "apk_mb": 606,
- "pc_mb": 444,
+ "apk_mb": 576,
+ "pc_mb": 412,
  "neu": [
-  "Neuer Beruf: die Rettung! Geh ins Krankenhaus, zieh dich in der Umkleide der Rettung um und fahr mit dem Rettungswagen los. Ab Rang 5 gibt es das Notarztauto, ab Rang 8 den Hubschrauber.",
-  "20 neue Einsatzarten, vom Sturz daheim bis zum Unfall mit dem Reisebus. Du misst Puls, Atmung und Blutdruck, findest heraus, was jemand hat, und hilfst mit dem Richtigen. Beim Wiederbeleben zählt der Takt.",
-  "Die Trage schiebst du selbst zum Auto. Fahr ruhig, sonst geht es dem Patienten schlechter. Du kannst auch hinten mitfahren und ihn versorgen. Im Krankenhaus sagst du dem Arzt, was er hat.",
-  "Den Hubschrauber fliegst du selbst. Landen kannst du fast überall, wo es eben ist. Bei Sturm, Gewitter und dichtem Nebel bleibt er am Boden.",
-  "Die Wache der Rettung kannst du ausbauen: bessere Trage, Ruheraum und Übungsraum. Die Tafel hängt im Aufenthaltsraum.",
-  "Einsteigen bei jeder Tür: Vorne links fährst du, sonst fährst du mit. Im Dienst fährt dann ein Kollege, mit Blaulicht zum Einsatz oder zu dem Ziel, das du auf der Karte antippst.",
-  "Fährst du gern selbst, lassen dir die Kollegen das Steuer öfter frei. Sitzt schon wer dort, frag nett.",
-  "Motor ein und aus mit der Taste N, am Handy mit einem eigenen Knopf. In den Einstellungen gibt es dazu „Autostart“. Ist der Motor aus, sind auch alle Lichter aus, und dein Auto braucht kein Benzin.",
-  "Ist eine Taste schon belegt, zeigt dir das Spiel, wofür, und du kannst tauschen.",
-  "Die Gondeln der Florianibahn haben jetzt Türen.",
-  "Ausgebessert: das schwebende Haus bei der Autobahn, das Benzin beim geparkten Auto, die Sonne neben der Uhr in der Nacht und die schwarzen Striche in den fernen Bergen."
+  "Weniger Ruckeln am Handy und am PC: Häuser laden Stück für Stück, und was hinter einer Wand oder geschlossenen Tür liegt, wird nicht mehr gezeichnet.",
+  "Wird es trotzdem zu langsam, wird das Bild kurz ein bisschen unschärfer, statt zu ruckeln.",
+  "Nach dem Taxi wird es erst wieder hell, wenn alles geladen ist.",
+  "Bei der Rettung packt jetzt ein Kollege vorne an der Trage mit an. Zu zweit geht es auch schneller.",
+  "Die Polizei ist schöner eingerichtet: Leitstelle, Zellen, Verhörraum, Büro und Hunderaum. Davor gibt es einen eigenen Hof mit Schrift am Boden.",
+  "Die Polizisten tragen im Dienst Uniform, und in der Garage stehen Streifenwagen, Motorrad und Zivilauto. Selbst Polizist sein kannst du ab Version 0.7.",
+  "In den Spiegeln sieht man jetzt das Zimmer. Vorher waren sie schwarz.",
+  "Lange Gänge sind besser beleuchtet, und das Licht springt nicht mehr.",
+  "Vor dem Krankenhaus steht kein Bett mehr im Freien.",
+  "Liegt das Handy über einem Funkspruch, wartet der Text, bis du ihn wieder lesen kannst."
  ]
 }
