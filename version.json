@@ -1,21 +1,19 @@
 {
- "version": "0.5.0",
+ "version": "0.6.0",
  "datum": "2026-12-30",
- "apk_mb": 603,
- "pc_mb": 441,
+ "apk_mb": 606,
+ "pc_mb": 444,
  "neu": [
-  "Die Feuerwehr ist komplett: Zum Tanklöschfahrzeug kommen Rüstfahrzeug, Drehleiter, Boot und Kommandoauto. Die Drehleiter stützt du ab und steuerst den Korb selbst, 30 Meter hoch.",
-  "Alle 20 Einsatzarten sind da. Neu sind zum Beispiel Türöffnung, steckender Aufzug, Wasser im Keller, Baum auf der Straße, Tier in Not, brennendes Auto, Unfall mit eingeklemmter Person, Scheunenbrand, Person im Fluss, Rauchfangbrand und die zwei großen: Lagerhalle und Wohnblock.",
-  "Bei großen Einsätzen kommen die Kollegen mit eigenen Fahrzeugen nach. Ab Rang 5 kannst du auch selbst „Hol Verstärkung!“ sagen.",
-  "Mit Spreizer, Schere und Seil arbeitest du mit Gefühl: Bleib im grünen Bereich, zu fest ist schlecht.",
-  "Ab Rang 4 gibt es die Wärmebildkamera (Taste B), ab Rang 9 leitest du mit dem Kommandoauto den ganzen Einsatz und teilst alle ein.",
-  "Die Feuerwache kannst du ausbauen: Fitnessraum, Küche, Übungshof mit Brandhaus und Parcours, bessere Ausrüstung und Schneeketten. Die Tafel dazu hängt im Gang.",
-  "Bei Eis ist die Bergstraße manchmal nicht gestreut. Dann geht es nur mit Schneeketten hinauf.",
-  "Beim ersten Start kommt gleich die Frage nach einem Konto, damit dein Spielstand nicht verloren geht. Mit „Später“ geht es auch ohne.",
-  "Neu am Handy unter „Hilfe“: das Taxi. Es kommt wirklich gefahren, und mit einem Knopf bist du gleich dort.",
-  "Beim Starten zeigt ein Balken in Prozent, wie weit das Spiel geladen ist. Das Laden geht auch viel schneller.",
-  "Das Garagentor öffnest du jetzt vom Auto aus (Taste C). In der Werkstatt gibt es einen Knopf mit Schild, und reicht das Geld nicht, wird dein Auto eben nur zum Teil repariert.",
-  "Kollegen löschen jetzt auch nach und packen am Ende ein, statt im Zimmer herumzustehen. Beim Lüften zeigt der Pfeil genau auf das richtige Fenster.",
-  "Kleinere Fehler aus 0.4 sind ausgebessert, auf Autos in der Garage liegt kein Schnee mehr, und die Leute halten das Spiel beim Wegesuchen nicht mehr kurz auf."
+  "Neuer Beruf: die Rettung! Geh ins Krankenhaus, zieh dich in der Umkleide der Rettung um und fahr mit dem Rettungswagen los. Ab Rang 5 gibt es das Notarztauto, ab Rang 8 den Hubschrauber.",
+  "20 neue Einsatzarten, vom Sturz daheim bis zum Unfall mit dem Reisebus. Du misst Puls, Atmung und Blutdruck, findest heraus, was jemand hat, und hilfst mit dem Richtigen. Beim Wiederbeleben zählt der Takt.",
+  "Die Trage schiebst du selbst zum Auto. Fahr ruhig, sonst geht es dem Patienten schlechter. Du kannst auch hinten mitfahren und ihn versorgen. Im Krankenhaus sagst du dem Arzt, was er hat.",
+  "Den Hubschrauber fliegst du selbst. Landen kannst du fast überall, wo es eben ist. Bei Sturm, Gewitter und dichtem Nebel bleibt er am Boden.",
+  "Die Wache der Rettung kannst du ausbauen: bessere Trage, Ruheraum und Übungsraum. Die Tafel hängt im Aufenthaltsraum.",
+  "Einsteigen bei jeder Tür: Vorne links fährst du, sonst fährst du mit. Im Dienst fährt dann ein Kollege, mit Blaulicht zum Einsatz oder zu dem Ziel, das du auf der Karte antippst.",
+  "Fährst du gern selbst, lassen dir die Kollegen das Steuer öfter frei. Sitzt schon wer dort, frag nett.",
+  "Motor ein und aus mit der Taste N, am Handy mit einem eigenen Knopf. In den Einstellungen gibt es dazu „Autostart“. Ist der Motor aus, sind auch alle Lichter aus, und dein Auto braucht kein Benzin.",
+  "Ist eine Taste schon belegt, zeigt dir das Spiel, wofür, und du kannst tauschen.",
+  "Die Gondeln der Florianibahn haben jetzt Türen.",
+  "Ausgebessert: das schwebende Haus bei der Autobahn, das Benzin beim geparkten Auto, die Sonne neben der Uhr in der Nacht und die schwarzen Striche in den fernen Bergen."
  ]
 }
